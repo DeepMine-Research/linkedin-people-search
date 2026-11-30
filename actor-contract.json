@@ -1,0 +1,67 @@
+{
+  "actor": "deepmine/linkedin-people-search",
+  "verifiedOnUtc": "2026-11-30",
+  "defaultBuild": "0.3.5",
+  "inputFields": [
+    "title",
+    "location",
+    "maxResults",
+    "enrichProfiles"
+  ],
+  "outputFields": {
+    "fullName": {
+      "type": "string"
+    },
+    "headline": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "jobTitle": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "currentCompany": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "location": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "profileUrl": {
+      "type": "string"
+    }
+  },
+  "pricingEffectiveSince": "2026-11-21T21:56:37.946Z",
+  "events": [
+    {
+      "key": "apify-default-dataset-item",
+      "name": "Person",
+      "description": "One person delivered to the dataset. Each person is charged once per run. If a completed run finds no matching people, one no-results row is charged at the same rate, with no opened-profile charge. Invalid input and failed lookups with no delivered results are not charged.",
+      "usdPerEvent": {
+        "FREE": "0.0009",
+        "BRONZE": "0.00075",
+        "SILVER": "0.0006",
+        "GOLD": "0.00045",
+        "PLATINUM": "0.00045",
+        "DIAMOND": "0.00045"
+      }
+    },
+    {
+      "key": "profile-enriched",
+      "name": "Opened profile",
+      "description": "Added to a person whose public LinkedIn profile opened (place, photo, followers, connections, about, current company and school links, schools, languages and more). Only with Open each profile on, and only when the profile opens.",
+      "usdPerEvent": {
+        "flat": "0.002"
+      }
+    }
+  ]
+}

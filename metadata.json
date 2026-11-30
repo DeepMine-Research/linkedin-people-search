@@ -1,0 +1,17 @@
+{
+  "repo": "linkedin-people-search",
+  "actor": "deepmine/linkedin-people-search",
+  "homepage": "https://apify.com/deepmine/linkedin-people-search",
+  "description": "LinkedIn People Search Scraper via Apify, with Python, Node.js, curl, MCP, and n8n examples.",
+  "topics": [
+    "linkedin-people-search",
+    "linkedin-scraper",
+    "linkedin-search",
+    "people-search",
+    "recruiting-automation",
+    "apify-actor",
+    "web-scraping",
+    "mcp-server",
+    "n8n-workflow"
+  ]
+}
