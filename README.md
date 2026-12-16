@@ -2,6 +2,22 @@
 
 Find public LinkedIn profile listings by job title, company, or location. These examples call the hosted [Apify Actor](https://apify.com/deepmine/linkedin-people-search) and return its default dataset as JSON.
 
+<!-- price-sync: actor=deepmine/linkedin-people-search -->
+> **Price, checked December 15, 2026:** [LinkedIn People Search Scraper](https://apify.com/deepmine/linkedin-people-search) costs $0.75 on Free and $0.45 on Business per 1,000 people, each person charged once per run, with no start fee.
+>
+> <!-- price-sync: actor=deepmine/linkedin-people-search event=profile-enriched -->
+> Opening each full public profile (about, followers, schools, languages and more) is optional and adds $2.00 on Free and $2.00 on Business per 1,000 opened profiles.
+>
+> **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
+
+Try it with your `APIFY_TOKEN` set. The run stops at $0.05:
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/deepmine~linkedin-people-search/run-sync-get-dataset-items?maxTotalChargeUsd=0.05" \
+  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+  -d '{"title":"Product Manager","location":"Seattle","maxResults":5,"enrichProfiles":false}'
+```
+
 ## Quick start
 
 Set `APIFY_TOKEN` in your shell from your [Apify integrations settings](https://console.apify.com/settings/integrations). Run one command from the repository root. Each starts a separate, billable run.
@@ -91,7 +107,7 @@ Selected fields from the hosted dataset definition. Availability varies by recor
 
 ## Pricing
 
-USD per 1,000 events, checked on 2026-11-30 (UTC). Your Apify plan determines the tier. Check [current pricing](https://apify.com/deepmine/linkedin-people-search/pricing) before running at scale.
+USD per 1,000 events, checked on 2026-12-15 (UTC). Your Apify plan determines the tier. Check [current pricing](https://apify.com/deepmine/linkedin-people-search/pricing) before running at scale.
 
 | Event | FREE | BRONZE | SILVER | GOLD | PLATINUM | DIAMOND | When charged |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
