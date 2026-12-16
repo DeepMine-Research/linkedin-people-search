@@ -95,7 +95,7 @@ USD per 1,000 events, checked on 2026-11-30 (UTC). Your Apify plan determines th
 
 | Event | FREE | BRONZE | SILVER | GOLD | PLATINUM | DIAMOND | When charged |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Person | $0.90 | $0.75 | $0.60 | $0.45 | $0.45 | $0.45 | One person delivered to the dataset. Each person is charged once per run. If a completed run finds no matching people, one no-results row is charged at the same rate, with no opened-profile charge. Invalid input and failed lookups with no delivered results are not charged. |
+| Person | $0.75 | $0.75 | $0.60 | $0.45 | $0.45 | $0.45 | One person delivered to the dataset. Each person is charged once per run. If a completed run finds no matching people, one no-results row is charged at the same rate, with no opened-profile charge. Invalid input and failed lookups with no delivered results are not charged. |
 | Opened profile | $2.00 | $2.00 | $2.00 | $2.00 | $2.00 | $2.00 | Added to a person whose public LinkedIn profile opened (place, photo, followers, connections, about, current company and school links, schools, languages and more). Only with Open each profile on, and only when the profile opens. |
 
 ## MCP
