@@ -10,13 +10,69 @@ Find public LinkedIn profile listings by job title, company, or location. These 
 >
 > **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
 
-Try it with your `APIFY_TOKEN` set. The run stops at $0.05:
+## Copy-paste quickstart
+
+Each snippet runs [LinkedIn People Search Scraper](https://apify.com/deepmine/linkedin-people-search) by its permanent Actor ID, `JTeKBhfN3dd73nXpC`, which stays the same even if the Actor is renamed. `maxTotalChargeUsd` stops the run at $0.05, well above what this small test costs at the price above.
+
+Copy your `APIFY_TOKEN` from the [Apify integrations settings](https://console.apify.com/settings/integrations) first.
+
+**Python** (`pip install "apify-client>=3"`)
+
+```python
+import os
+from decimal import Decimal
+
+from apify_client import ApifyClient
+
+client = ApifyClient(os.environ["APIFY_TOKEN"])
+run = client.actor("JTeKBhfN3dd73nXpC").call(  # LinkedIn People Search Scraper
+    run_input={
+        "title": "Product Manager",
+        "location": "Seattle",
+        "maxResults": 5,
+        "enrichProfiles": False,
+    },
+    max_total_charge_usd=Decimal("0.05"),
+)
+for item in client.dataset(run.default_dataset_id).iterate_items():
+    print(item)
+```
+
+**Node.js or TypeScript** (`npm install apify-client`, save as `quickstart.mjs` or `quickstart.ts`)
+
+```typescript
+import { ApifyClient } from 'apify-client';
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+const run = await client.actor('JTeKBhfN3dd73nXpC').call( // LinkedIn People Search Scraper
+  {
+    title: 'Product Manager',
+    location: 'Seattle',
+    maxResults: 5,
+    enrichProfiles: false,
+  },
+  { maxTotalChargeUsd: 0.05 },
+);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+```
+
+**cURL** (waits for the run, then prints the dataset as JSON)
 
 ```bash
-curl -s -X POST "https://api.apify.com/v2/acts/deepmine~linkedin-people-search/run-sync-get-dataset-items?maxTotalChargeUsd=0.05" \
-  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+curl -sS -X POST "https://api.apify.com/v2/acts/JTeKBhfN3dd73nXpC/run-sync-get-dataset-items?maxTotalChargeUsd=0.05" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
   -d '{"title":"Product Manager","location":"Seattle","maxResults":5,"enrichProfiles":false}'
 ```
+
+Ready inputs in [examples/presets](examples/presets), each checked against the Actor's input schema on December 15, 2026:
+
+- [`quickstart.json`](examples/presets/quickstart.json): the input above, 5 people from search results only.
+- [`sales-leaders-austin.json`](examples/presets/sales-leaders-austin.json): 25 sales vice presidents in Austin, search fields only.
+- [`enriched-ceos.json`](examples/presets/enriched-ceos.json): 10 Berlin CEOs with full public profiles (adds the opened profile charge).
+
+The same ID is on the Actor's **API** tab in Apify Console. The name `deepmine/linkedin-people-search` works too (`deepmine~linkedin-people-search` in REST URLs).
 
 ## Quick start
 

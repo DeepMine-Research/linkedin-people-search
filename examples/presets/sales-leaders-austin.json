@@ -1,0 +1,9 @@
+{
+  "title": "VP of Sales",
+  "location": "Austin",
+  "seniorityLevels": [
+    "VP"
+  ],
+  "maxResults": 25,
+  "enrichProfiles": false
+}
