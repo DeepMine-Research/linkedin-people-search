@@ -3,10 +3,9 @@
 Find public LinkedIn profile listings by job title, company, or location. These examples call the hosted [Apify Actor](https://apify.com/deepmine/linkedin-people-search) and return its default dataset as JSON.
 
 <!-- price-sync: actor=deepmine/linkedin-people-search -->
-> **Price, checked December 15, 2026:** [LinkedIn People Search Scraper](https://apify.com/deepmine/linkedin-people-search) costs $0.75 on Free and $0.45 on Business per 1,000 people, each person charged once per run, with no start fee.
+> **Price, checked December 21, 2026:** [LinkedIn People Search Scraper](https://apify.com/deepmine/linkedin-people-search) costs $0.15 on Free and $0.12 on Business per 1,000 people, each person charged once per run, with no start fee.
 >
-> <!-- price-sync: actor=deepmine/linkedin-people-search event=profile-enriched -->
-> Opening each full public profile (about, followers, schools, languages and more) is optional and adds $2.00 on Free and $2.00 on Business per 1,000 opened profiles.
+> Opening each full public profile (about, followers, schools, languages and more) is included at no extra charge.
 >
 > **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
 
@@ -163,12 +162,11 @@ Selected fields from the hosted dataset definition. Availability varies by recor
 
 ## Pricing
 
-USD per 1,000 events, checked on 2026-12-15 (UTC). Your Apify plan determines the tier. Check [current pricing](https://apify.com/deepmine/linkedin-people-search/pricing) before running at scale.
+USD per 1,000 events, checked on 2026-12-21 (UTC). Your Apify plan determines the tier. Check [current pricing](https://apify.com/deepmine/linkedin-people-search/pricing) before running at scale.
 
 | Event | FREE | BRONZE | SILVER | GOLD | PLATINUM | DIAMOND | When charged |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Person | $0.75 | $0.75 | $0.60 | $0.45 | $0.45 | $0.45 | One person delivered to the dataset. Each person is charged once per run. If a completed run finds no matching people, one no-results row is charged at the same rate, with no opened-profile charge. Invalid input and failed lookups with no delivered results are not charged. |
-| Opened profile | $2.00 | $2.00 | $2.00 | $2.00 | $2.00 | $2.00 | Added to a person whose public LinkedIn profile opened (place, photo, followers, connections, about, current company and school links, schools, languages and more). Only with Open each profile on, and only when the profile opens. |
+| Person | $0.15 | $0.15 | $0.12 | $0.12 | $0.12 | $0.12 | One person delivered to the dataset. Each person is charged once per run. If a completed run finds no matching people, one no-results row is charged at the same rate. Invalid input and failed lookups with no delivered results are not charged. |
 
 ## MCP
 
