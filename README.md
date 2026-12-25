@@ -18,7 +18,7 @@
 | Business | **$0.12** | $3.20 | 26x |
 | Start fee | **$0** | None listed | |
 
-USD per 1,000 people, Apify Store list prices checked December 22, 2026. The other column is its full profile charge; it also charges for each search page. The headline is the smallest gap of the four plans, rounded down. You need an Apify account and token to run it.
+USD per 1,000 people, Apify Store list prices checked December 24, 2026. The other column is its full profile charge; it also charges for each search page. The headline is the smallest gap of the four plans, rounded down. You need an Apify account and token to run it.
 
 **Input mapping:** put the role in `title`, the place in `location`, the employer in `company`, anything else in `keywords` and the limit in `maxResults`. Turn on `enrichProfiles` to open each full public profile at no extra charge. Not offered: emails and phone numbers.
 
@@ -58,7 +58,7 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
     print(item)
 ```
 
-**Node.js or TypeScript** (`npm install apify-client`, save as `quickstart.mjs` or `quickstart.ts`)
+**Node.js or TypeScript** (`npm install apify-client`, save as `quickstart.mjs` or `quickstart.mts`)
 
 ```typescript
 import { ApifyClient } from 'apify-client';
@@ -86,7 +86,70 @@ curl -sS -X POST "https://api.apify.com/v2/acts/JTeKBhfN3dd73nXpC/run-sync-get-d
   -d '{"title":"Product Manager","location":"Seattle","maxResults":5,"enrichProfiles":false}'
 ```
 
-Ready inputs in [examples/presets](examples/presets), each checked against the Actor's input schema on December 15, 2026:
+**n8n** (copy the block, click the canvas, press Ctrl+V)
+
+```json
+{
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/JTeKBhfN3dd73nXpC/run-sync-get-dataset-items?maxTotalChargeUsd=0.05",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"title\":\"Product Manager\",\"location\":\"Seattle\",\"maxResults\":5,\"enrichProfiles\":false}",
+        "options": {
+          "timeout": 310000
+        }
+      },
+      "id": "703d7385-2376-5910-81ee-ba1843468de7",
+      "name": "LinkedIn People Search Scraper",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        0,
+        0
+      ]
+    }
+  ],
+  "connections": {}
+}
+```
+
+Open the node and create a **Bearer Auth** credential with your Apify token. Every result row becomes one n8n item.
+
+**Make** (add the **HTTP** app, module **Make a request**)
+
+| Setting | Value |
+| --- | --- |
+| URL | `https://api.apify.com/v2/acts/JTeKBhfN3dd73nXpC/run-sync-get-dataset-items?maxTotalChargeUsd=0.05` |
+| Method | `POST` |
+| Header | Name `Authorization`, value `Bearer YOUR_APIFY_TOKEN` |
+| Body type | `Raw`, content type `JSON (application/json)` |
+| Request content | `{"title":"Product Manager","location":"Seattle","maxResults":5,"enrichProfiles":false}` |
+| Parse response | `Yes` |
+| Timeout | `300` |
+
+Add an **Iterator** on `Data` to get one bundle per row. The n8n node and the Make module wait up to 5 minutes. For longer runs, start the run with `/runs` and read its dataset when it has finished.
+
+**Claude, Cursor and other MCP clients** (sign in to Apify when asked)
+
+```json
+{
+  "mcpServers": {
+    "apify-linkedin-people-search": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=call-actor,deepmine/linkedin-people-search"
+    }
+  }
+}
+```
+
+`call-actor` is the tool that accepts a spend cap, so ask your assistant to cap the run at $0.05.
+
+Ready inputs in [examples/presets](examples/presets), each checked against the Actor's input schema on December 24, 2026:
 
 - [`quickstart.json`](examples/presets/quickstart.json): the input above, 5 people from search results only.
 - [`sales-leaders-austin.json`](examples/presets/sales-leaders-austin.json): 25 sales vice presidents in Austin, search fields only.
@@ -183,7 +246,7 @@ Selected fields from the hosted dataset definition. Availability varies by recor
 
 ## Pricing
 
-USD per 1,000 events, checked December 22, 2026. Your Apify plan sets the price. Check [current pricing](https://apify.com/deepmine/linkedin-people-search/pricing) before running at scale.
+USD per 1,000 events, checked December 24, 2026. Your Apify plan sets the price. Check [current pricing](https://apify.com/deepmine/linkedin-people-search/pricing) before running at scale.
 
 | Event | Free | Starter | Scale | Business | Platinum | Diamond | When charged |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |

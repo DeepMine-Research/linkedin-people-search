@@ -1,7 +1,7 @@
 {
   "actor": "deepmine/linkedin-people-search",
-  "verifiedOnUtc": "2026-11-30",
-  "defaultBuild": "0.3.5",
+  "verifiedOnUtc": "2026-12-25",
+  "defaultBuild": "0.14.1",
   "inputFields": [
     "title",
     "location",
@@ -40,28 +40,21 @@
       "type": "string"
     }
   },
-  "pricingEffectiveSince": "2026-11-21T21:56:37.946Z",
+  "pricingEffectiveSince": "2026-12-19T01:23:12.000Z",
   "events": [
     {
       "key": "apify-default-dataset-item",
       "name": "Person",
       "description": "One person delivered to the dataset. Each person is charged once per run. If a completed run finds no matching people, one no-results row is charged at the same rate, with no opened-profile charge. Invalid input and failed lookups with no delivered results are not charged.",
       "usdPerEvent": {
-        "FREE": "0.0009",
-        "BRONZE": "0.00075",
-        "SILVER": "0.0006",
-        "GOLD": "0.00045",
-        "PLATINUM": "0.00045",
-        "DIAMOND": "0.00045"
-      }
-    },
-    {
-      "key": "profile-enriched",
-      "name": "Opened profile",
-      "description": "Added to a person whose public LinkedIn profile opened (place, photo, followers, connections, about, current company and school links, schools, languages and more). Only with Open each profile on, and only when the profile opens.",
-      "usdPerEvent": {
-        "flat": "0.002"
+        "FREE": "0.00015",
+        "BRONZE": "0.00015",
+        "SILVER": "0.00012",
+        "GOLD": "0.00012",
+        "PLATINUM": "0.00012",
+        "DIAMOND": "0.00012"
       }
     }
-  ]
+  ],
+  "pricesCheckedOnUtc": "2026-12-25"
 }
